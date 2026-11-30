@@ -1,6 +1,6 @@
 services:
   vectorai:
-    image: actian/vectorai:latest   # pin to a specific tag before publishing
+    image: actian/vectorai:1   # pin to a specific tag before publishing
     platform: linux/amd64
     container_name: vectorai
     ports:
