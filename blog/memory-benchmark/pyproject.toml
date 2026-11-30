@@ -1,7 +1,7 @@
 [project]
 name = "memory-benchmark"
 version = "0.1.0"
-description = "Seven tests measuring the false-positive rate of a semantic cache on VectorAI DB"
+description = "Memory benchmark"
 requires-python = ">=3.11,<3.13"
 dependencies = [
     "actian-vectorai-client",
