@@ -1,7 +1,10 @@
 services:
   vectorai:
-    image: actian/vectorai:1   # pin to a specific tag before publishing
-    platform: linux/amd64
+    image: actian/vectorai:1   
+    # The published results used the amd64 image, which runs under emulation
+    # on Apple Silicon. Remove this line to use the native arm64 image on
+    # Apple Silicon, Raspberry Pi or Jetson. Memory figures may differ.
+    platform: linux/amd64 
     container_name: vectorai
     ports:
       - "6573:6573"   # REST
