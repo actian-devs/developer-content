@@ -38,7 +38,6 @@ Disk is measured with `du -sk` on the container's mounted data directories.
 
 Developed against VectorAI DB 1.0.3 and the matching Python SDK. `docker-compose.yml` pins the image tag, so your run uses the same version as the published results. Other versions may differ. For example, `VectorParams` rejected `on_disk` and `datatype` in 1.0.3, so the script doesn't pass them.
 
-The image is multi-architecture (amd64 and arm64). Docker pulls the native build for your machine.
 
 ### License key and vector limits
 
