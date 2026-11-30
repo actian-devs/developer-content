@@ -38,6 +38,17 @@ Disk is measured with `du -sk` on the container's mounted data directories.
 
 Developed against VectorAI DB 1.0.3 and the matching Python SDK. `docker-compose.yml` pins the image tag, so your run uses the same version as the published results. Other versions may differ. For example, `VectorParams` rejected `on_disk` and `datatype` in 1.0.3, so the script doesn't pass them.
 
+### Image architecture
+
+`docker-compose.yml` sets `platform: linux/amd64`, because the published results were measured with the amd64 image on an Apple M3.
+
+| Machine | What to do |
+|---|---|
+| Apple Silicon Mac (M1–M4) | Keep the line to reproduce the published results. The image runs under emulation. Remove the line to use the native arm64 image instead, and expect memory figures to differ. |
+| Intel or AMD machine (Linux, Windows, Intel Mac) | Keep the line. amd64 is the native image on these machines. |
+| ARM Linux (Raspberry Pi, NVIDIA Jetson, ARM cloud servers) | Comment out or remove the line, so Docker pulls the native arm64 image. |
+
+To check which architecture the container is running, use `docker exec vectorai uname -m`. It prints `x86_64` for amd64 and `aarch64` for arm64.
 
 ### License key and vector limits
 
