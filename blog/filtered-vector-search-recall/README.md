@@ -144,7 +144,7 @@ It accepts `--query` (default `noise cancelling headphones for travel`), `--coll
 
 ### `plot.py`
 
-Reads `recall.csv` and draws recall at 10 against selectivity for the post-filter, the VectorAI DB filter, and up to two variants that differ from the plain filter curve. Variants identical to the plain filter, such as the `hnsw_ef` runs in the author's results, are left out. Use `--csv` and `--out` to change the paths. It needs the `plot` extra (`uv sync --extra plot`).
+Reads `recall.csv` and draws recall at 10 against selectivity for the post-filter, the VectorAI DB filter, and up to two variants that differ from the plain filter curve. In the author's results these are `hnsw_ef=256` and `hnsw_ef=1024`. The `hnsw_ef=64` run, which matches the plain filter in every row, and the overfetch runs are not plotted, so read them from `recall.csv`. Use `--csv` and `--out` to change the paths. It needs the `plot` extra (`uv sync --extra plot`).
 
 ## Reference results
 
